@@ -1,0 +1,48 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Parking — Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Smart Parking — Admin Dashboard</h1>
+    <div class="gate" id="gateIndicator">Gate: <span id="gateState">Closed</span></div>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <div class="stats">
+        <div>Slots: <span id="totalSlots">0</span></div>
+        <div>Occupied: <span id="occupiedCount">0</span></div>
+        <div>Free: <span id="freeCount">0</span></div>
+      </div>
+      <div class="grid" id="slotsGrid"></div>
+    </section>
+
+    <aside class="right">
+      <div class="controls">
+        <h2>Controls</h2>
+        <button id="enterBtn" class="btn primary">Simulate Car Enter</button>
+        <div class="row">
+          <input id="exitSlotInput" type="number" placeholder="Slot # to free" min="1">
+          <button id="exitBtn" class="btn">Simulate Exit</button>
+        </div>
+        <div class="row">
+          <button id="toggleGate" class="btn">Toggle Gate</button>
+        </div>
+      </div>
+
+      <div class="log">
+        <h3>Recent Events</h3>
+        <ul id="events"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
